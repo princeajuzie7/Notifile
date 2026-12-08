@@ -48,9 +48,10 @@ export function Away() {
               {shown && (
                 <motion.div
                   key={a}
-                  initial={{ opacity: 0, x: 30, scale: 0.97 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: 30 }}
+                  // Glass never fades: Safari can leave a backdrop-filter element stuck at opacity 0. It slides in, clipped by the wallpaper.
+                  initial={{ x: 420 }}
+                  animate={{ x: 0 }}
+                  exit={{ x: 420, transition: { duration: 0.22, ease: "easeIn" } }}
                   transition={{ type: "spring", stiffness: 300, damping: 28 }}
                   className="banner-glass absolute top-5 right-5 left-5 rounded-[22px] p-5 sm:left-auto sm:w-[340px]"
                 >
@@ -108,8 +109,8 @@ export function Away() {
           <div className="dot-field relative h-[440px] overflow-hidden bg-surface p-5">
             <motion.div
               key={time}
-              initial={{ opacity: 0, y: -16 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: -120 }}
+              animate={{ y: 0 }}
               transition={{ type: "spring", stiffness: 300, damping: 26 }}
               className="frost flex gap-3 rounded-[18px] p-3.5"
             >

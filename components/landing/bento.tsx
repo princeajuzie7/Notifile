@@ -9,7 +9,7 @@ import { AppMark, Chapter, KindChip, Section } from "./primitives";
 export function Bento() {
   return (
     <Section id="more">
-      <Chapter n="13" kicker="And the rest" title="The small things," soft="done properly." />
+      <Chapter n="14" kicker="And the rest" title="The small things," soft="done properly." />
 
       <div className="mt-12 grid gap-3 sm:gap-4 lg:grid-cols-12">
         <Tile span="lg:col-span-7" title="Search everything you were sent" body="Every notification, every app, back to the day you installed it. Type a word, a name or an amount.">
@@ -35,9 +35,9 @@ export function Bento() {
 
         <Tile span="lg:col-span-4" title="Never file" body="Keep any app out completely. Banking apps are suggested the first time.">
           <div className="w-[230px] space-y-2">
-            {["GTBank", "Chase", "Revolut"].map((b) => (
+            {["Bank of America", "Chase", "Wells Fargo"].map((b) => (
               <div key={b} className="flex items-center gap-2.5 rounded-[12px] bg-raised px-3 py-2 rim">
-                <AppMark name={b} size={22} />
+                <AppMark mark={b === "Bank of America" ? "bankofamerica" : undefined} name={b} size={22} />
                 <span className="flex-1 text-[13px] text-ink">{b}</span>
                 <Ban className="size-3.5 text-cat-urgent" />
               </div>
@@ -55,7 +55,7 @@ export function Bento() {
             {[
               ["Delivered", "App", "Category", "Unsent"],
               ["21:59", "WhatsApp", "People", "yes"],
-              ["21:28", "GTBank", "Money", "no"],
+              ["21:28", "Bank of America", "Money", "no"],
               ["20:56", "PayPal", "Money", "no"],
             ].map((r, i) => (
               <div key={i} className={cn("grid grid-cols-4 gap-2 px-3 py-1.5", i === 0 ? "text-ink-muted" : "text-ink")}>

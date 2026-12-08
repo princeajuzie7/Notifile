@@ -19,7 +19,7 @@ export function Pricing() {
   return (
     <section id="pricing" className="mx-auto max-w-[1200px] scroll-mt-20 px-4 pt-32 sm:px-6 sm:pt-40">
       <div className="mx-auto max-w-2xl text-center">
-        <p className="font-mono text-[12.5px] font-semibold tracking-wider text-ember-text">14</p>
+        <p className="font-mono text-[12.5px] font-semibold tracking-wider text-ember-text">15</p>
         <h2 className="mt-5 font-display text-[44px] leading-[1.03] font-bold tracking-[-0.04em] text-ink sm:text-[58px]">
           Pay once.
           <br />

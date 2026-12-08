@@ -73,6 +73,7 @@ export const NAV = [
   { label: "Privacy", href: "/#privacy" },
   { label: "Pricing", href: "/#pricing" },
   { label: "FAQ", href: "/#faq" },
+  { label: "Free tools", href: "/tools" },
 ] as const;
 
 export const FEATURES = [
@@ -82,6 +83,7 @@ export const FEATURES = [
   "Ask about anything you were sent",
   "Where your attention went, by app and hour",
   "Weekly and yearly recaps",
+  "Read messages without opening the app",
   "Catches messages the sender unsent",
   "Search, CSV export, menu bar",
 ];
@@ -109,6 +111,10 @@ export const FAQ = [
       {
         q: "What does Matters mean?",
         a: "Matters is the short list worth your attention: by default Codes, Money, People writing to you directly, and Time-sensitive things like meetings. Group chats, promotions, reactions and app nags can wait. You choose which categories count in Settings.",
+      },
+      {
+        q: "Can I read WhatsApp messages without the sender seeing they were read?",
+        a: "Yes. A message's text is already in its notification, and Notifile reads it from there, so WhatsApp, Instagram, Slack and the rest never open and nothing is marked as read. You see what the app put in the notification: photos and voice notes show as \"Photo\" or \"Voice message\", muted chats don't notify, and apps set to hide previews show only who it's from.",
       },
       {
         q: "Can it see notifications from my iPhone?",

@@ -1,0 +1,85 @@
+import type { ToolMeta } from "./types";
+
+export const TOOLS_DEV: ToolMeta[] = [
+  {
+    slug: "macos-notification-preview",
+    group: "dev",
+    name: "macOS Notification Preview",
+    short: "See your notification as a real Mac banner, and where it gets cut.",
+    title: "macOS Notification Preview: See Your Banner Before You Ship",
+    description:
+      "Type a title, subtitle and body and see them as a real macOS banner in light and dark, with the exact point the text gets cut off. Free, no sign-up, shareable.",
+    h1: "macOS notification preview",
+    lead: "A macOS banner shows one line of title, one line of subtitle and about two lines of body, and cuts the rest with an ellipsis. Type your notification to see it exactly as a Mac shows it, in light and dark, expanded, and stacked in Notification Center.",
+    keywords: ["macos notification preview", "mac notification mockup", "notification banner preview", "macos banner text length", "notification preview tool", "UNNotificationContent preview", "mac notification design", "push notification preview mac", "notification center preview"],
+    category: "DeveloperApplication",
+    faq: [
+      { q: "How much text fits in a macOS notification banner?", a: "One line of title, one line of subtitle and about two lines of body, which is roughly 35 to 40 characters of title and 80 to 90 of body. The exact amount depends on the letters you use, because macOS measures width, not character count." },
+      { q: "Can people see the full text of a cut-off notification?", a: "Yes, but only if they expand the banner or open Notification Center. Most people read the banner and move on, so the first words of each line should carry the message." },
+      { q: "What's the difference between a banner and an alert on Mac?", a: "Both look the same; a banner disappears after a few seconds and an alert stays until it's dismissed. The user picks which one each app uses in System Settings › Notifications." },
+      { q: "Can my app change the font or size of its notifications?", a: "No. macOS draws every notification the same way. Your app supplies the icon, title, subtitle, body and sound; the system decides the layout and how much text fits." },
+      { q: "Is this preview pixel-perfect?", a: "It's close. It uses the system font and macOS banner proportions and measures your text in the browser, so the cut-off point can differ by a few characters on a real Mac with different text settings. Always test the final version on a device." },
+      { q: "Does the preview save what I type?", a: "No. Everything runs in your browser. Your text only goes into the page's address so you can share the preview with a link." },
+    ],
+    aside: {
+      title: "Every banner, kept.",
+      text: "Banners vanish in seconds and macOS deletes notifications after a few days. Notifile keeps every one on your Mac, filed and searchable.",
+      href: "/#filing",
+      label: "See how Notifile files them →",
+    },
+  },
+  {
+    slug: "push-notification-character-limits",
+    group: "dev",
+    name: "Push Notification Character Limits",
+    short: "Count your title and body against macOS, iOS, Android, web and Windows.",
+    title: "Push Notification Character Limits: iOS, Android, Mac, Web",
+    description:
+      "Push notification character limits for iOS, Android, macOS, web push and Windows. Paste your title and body to see where it gets cut, plus the 4 KB payload limit.",
+    h1: "Push notification character limits",
+    lead: "There's no single limit: iOS shows about 178 characters on the lock screen, Android about 65 characters of title and up to 240 of body when expanded, and a Mac banner about two lines. Paste your notification to see where each platform cuts it, and how close it is to the 4 KB payload limit.",
+    keywords: ["push notification character limit", "ios notification character limit", "android notification character limit", "web push character limit", "notification title length", "push notification length", "apns payload size", "fcm payload limit", "notification body length"],
+    category: "DeveloperApplication",
+    faq: [
+      { q: "What is the character limit for iOS push notifications?", a: "iOS shows about 178 characters on the lock screen before it cuts the text, with the title on one line and up to about four lines of body. It's a commonly cited approximation, not an Apple spec, and it shrinks with larger text sizes." },
+      { q: "What is the character limit for Android notifications?", a: "Android shows about 65 characters of title, one line of body when collapsed, and up to about 240 characters when the notification is expanded. Exact numbers vary by device and Android version." },
+      { q: "What is the maximum push notification payload size?", a: "4,096 bytes for Apple's APNs and for Firebase Cloud Messaging. That limit covers the whole payload, including the title, body, custom keys and links, measured in bytes, not characters." },
+      { q: "Do emoji count as one character?", a: "To the reader, yes, which is how this tool counts them. In the payload, an emoji usually takes four bytes or more in UTF-8, so emoji use up the 4 KB payload faster than plain letters." },
+      { q: "How long should a push notification be?", a: "Short enough for the smallest view: around 40 characters of title and one line of body works everywhere. Put the news first, because the end of the text is what gets cut." },
+      { q: "Are these limits official?", a: "The payload limits are documented by Apple and Google. The visible lengths are approximate, from commonly cited guidance and testing, and vary by device, font and settings, so treat them as a budget and test on real devices." },
+    ],
+    aside: {
+      title: "Cut off on screen, kept in full.",
+      text: "Notifile keeps the full text of every notification that reaches your Mac, so nothing is lost when a banner cuts it short.",
+      href: "/#more",
+      label: "Search every notification →",
+    },
+  },
+  {
+    slug: "osascript-notification-generator",
+    group: "dev",
+    name: "osascript Notification Generator",
+    short: "Build a correctly escaped command that sends a Mac notification.",
+    title: "osascript Notification Generator: Mac Alerts from Terminal",
+    description:
+      "Generate a correctly escaped osascript display notification command with title, subtitle and sound, plus shell, launchd, Node and Swift versions. Free, copy and run.",
+    h1: "osascript notification generator",
+    lead: "Run osascript -e 'display notification \"Done\" with title \"Build\"' to send a Mac notification from Terminal. Fill in a title, subtitle, message and sound below to get a command with every quote escaped, ready for a shell script, launchd, Node or Swift.",
+    keywords: ["osascript display notification", "mac notification from terminal", "osascript notification", "applescript display notification", "send notification macos command line", "osascript sound name", "terminal notification mac", "bash notification mac", "launchd notification"],
+    category: "DeveloperApplication",
+    faq: [
+      { q: "How do I send a notification from the Mac terminal?", a: "Run osascript -e 'display notification \"Your message\" with title \"Your title\"'. You can add subtitle \"…\" and sound name \"Glass\" to the same line." },
+      { q: "Why doesn't my osascript notification show up?", a: "Usually because notifications for Script Editor are off. On recent macOS, osascript notifications come from Script Editor, so turn it on in System Settings › Notifications, and check that a Focus isn't silencing it." },
+      { q: "Which sounds can osascript play?", a: "The built-in sounds in /System/Library/Sounds: Basso, Blow, Bottle, Frog, Funk, Glass, Hero, Morse, Ping, Pop, Purr, Sosumi, Submarine and Tink. Use the name without the .aiff extension." },
+      { q: "How do I put quotes in an osascript notification?", a: "Escape them twice: a double quote inside the AppleScript text becomes \\\", and a single quote inside the shell's single-quoted argument becomes '\\''. The generator does both for you." },
+      { q: "Can I schedule a Mac notification?", a: "Yes. A launchd agent in ~/Library/LaunchAgents with StartCalendarInterval can run osascript at a set time. It runs in your login session, so the notification has somewhere to appear, which jobs started from cron may not." },
+      { q: "Can osascript notifications have buttons or a custom icon?", a: "No. display notification shows text and a sound from Script Editor. Buttons, actions and your own icon need an app that uses Apple's UserNotifications framework." },
+    ],
+    aside: {
+      title: "Every build alert, kept.",
+      text: "Notifile files notifications from scripts, builds and coding agents under Builds & Agents, so the one that failed overnight is still there in the morning.",
+      href: "/#filing",
+      label: "See how filing works →",
+    },
+  },
+];

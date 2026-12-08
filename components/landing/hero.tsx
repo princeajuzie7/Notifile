@@ -328,13 +328,14 @@ function DesktopStage() {
             {banner && (
               <motion.div
                 key={banner.note.id}
-                initial={{ x: 400, opacity: 0 }}
+                // Glass never fades (Safari can leave backdrop-filter stuck at opacity 0): it slides in from off-stage and shrinks into its drawer.
+                initial={{ x: 420 }}
                 animate={
                   banner.phase === "in"
-                    ? { x: 0, y: 0, opacity: 1, scale: 1 }
-                    : { ...target(banner.note.kind), opacity: 0, scale: 0.18, transition: { duration: 0.62, ease: [0.55, 0, 0.75, 0.35] } }
+                    ? { x: 0, y: 0, scale: 1 }
+                    : { ...target(banner.note.kind), scale: 0.06, transition: { duration: 0.62, ease: [0.55, 0, 0.75, 0.35] } }
                 }
-                exit={{ opacity: 0 }}
+                exit={{ scale: 0, transition: { duration: 0 } }}
                 transition={{ type: "spring", stiffness: 300, damping: 28 }}
                 className="banner-glass absolute z-20 flex gap-3 rounded-[18px] p-3.5"
                 style={{ left: BANNER.x, top: BANNER.y, width: BANNER.w, transformOrigin: "0% 50%" }}
@@ -356,9 +357,9 @@ function DesktopStage() {
             {banner?.phase === "in" && (
               <motion.div
                 key={`chip-${banner.note.id}`}
-                initial={{ opacity: 0, y: -6 }}
-                animate={{ opacity: 1, y: 0, transition: { delay: 0.55 } }}
-                exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                initial={{ y: -6, scale: 0.9 }}
+                animate={{ y: 0, scale: 1 }}
+                exit={{ scale: 0, transition: { duration: 0.1 } }}
                 className="absolute z-20 flex items-center gap-2 text-[11.5px] text-white/85"
                 style={{ left: BANNER.x + 6, top: BANNER.y + 100 }}
               >

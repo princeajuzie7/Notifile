@@ -29,11 +29,11 @@ const QA: { q: string; read: number; a: string; sources: Source[] }[] = [
   {
     q: "Any money in or out today?",
     read: 5,
-    a: "Two in and one out. $240.00 from Ada Obi on PayPal, a $1,284.50 Stripe payout on its way, and a ₦25,000.00 debit at Shoprite Lekki on your GTBank card.",
+    a: "Two in and one out. $240.00 from Ada Obi on PayPal, a $1,284.50 Stripe payout on its way, and an $84.20 debit card purchase at Whole Foods on your Bank of America card.",
     sources: [
       { mark: "paypal", who: "PayPal", body: "You received $240.00 USD from Ada Obi", when: "8:56 PM" },
       { mark: "stripe", who: "Stripe", body: "Payout of $1,284.50 is on its way to your bank", when: "7:30 AM" },
-      { mark: "", who: "GTBank", body: "Debit: NGN 25,000.00 at SHOPRITE LEKKI", when: "9:28 PM" },
+      { mark: "bankofamerica", who: "Bank of America", body: "Debit card purchase of $84.20 at WHOLE FOODS MARKET", when: "9:28 PM" },
     ],
   },
   {

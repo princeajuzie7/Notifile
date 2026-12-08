@@ -9,7 +9,7 @@ export function MenuBarSection() {
     <Section id="menubar">
       <div className="grid items-center gap-14 lg:grid-cols-[1fr_1fr]">
         <div>
-          <Chapter n="11" kicker="Menu bar" title="One click on the bell." soft="The latest code, ready to copy.">
+          <Chapter n="12" kicker="Menu bar" title="One click on the bell." soft="The latest code, ready to copy.">
             <p>
               The bell in your menu bar turns ember when something matters. Click it for today at a glance: what matters, every category as one bar, and the last code you
               were sent, so a sign-in never sends you hunting.

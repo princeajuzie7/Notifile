@@ -21,7 +21,7 @@ export function Unsent() {
     <Section id="unsent">
       <div className="grid items-center gap-12 lg:grid-cols-2">
         <div>
-          <Chapter n="09" kicker="Unsent messages" title="They unsent it." soft="You still read it.">
+          <Chapter n="10" kicker="Unsent messages" title="They unsent it." soft="You still read it.">
             <p>
               When someone deletes a message after sending it, the chat shows a gap and macOS drops the notification. If the rest of the conversation is still there, Notifile
               knows the difference: it keeps the message and marks it <span className="font-semibold text-ink">Unsent</span>.
@@ -107,7 +107,7 @@ export function Unsent() {
 
       <div className="mt-24 grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
         <div className="lg:order-2">
-          <Chapter n="10" kicker="The whole inbox" title="Search every notification" soft="you ever got.">
+          <Chapter n="11" kicker="The whole inbox" title="Search every notification" soft="you ever got.">
             <p>
               The Inbox holds everything, by day or by app. Codes are set in threes with a copy button. Group chats keep each sender. Refile one notification, or tell Notifile
               to always file an app a certain way.

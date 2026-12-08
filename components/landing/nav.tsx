@@ -63,15 +63,7 @@ export function FamilyBar() {
 }
 
 export function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -90,10 +82,8 @@ export function Nav() {
 
   return (
     <header
-      className={cn(
-        "sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300",
-        open ? "border-line bg-surface" : scrolled ? "border-line/60 bg-surface/65 backdrop-blur-xl backdrop-saturate-150" : "border-transparent bg-transparent",
-      )}
+      // The glass comes from CSS (.nav-glass), not a scroll listener, so the bar is never see-through over the page.
+      className={cn("sticky top-0 z-50 border-b", open ? "border-line bg-surface" : "nav-glass")}
     >
       <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-8 px-4 sm:px-6 lg:gap-10">
         <Link href="/" className="flex items-center gap-2.5" aria-label="Notifile home">

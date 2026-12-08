@@ -1,7 +1,20 @@
 import Image from "next/image";
 import { DEVELOPER, FAMILY, NAV, SITE } from "@/lib/site";
+import { TOOLS } from "@/lib/tools";
 import { BuyButton } from "./buy-button";
 import { Brand } from "./primitives";
+
+// The tools worth a footer link on every page; the rest live on /tools.
+const FEATURED_TOOLS = [
+  "mac-notification-history",
+  "deleted-whatsapp-message-checker",
+  "read-without-seen",
+  "notification-cost-calculator",
+  "verification-code-scam-checker",
+  "scam-text-checker",
+  "notification-wrapped",
+  "macos-notification-preview",
+];
 
 export function Footer() {
   return (
@@ -19,7 +32,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-28 grid max-w-[1200px] gap-10 px-6 sm:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div className="mx-auto mt-28 grid max-w-[1200px] gap-10 px-6 sm:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1.25fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5">
             <Image src="/logo.png" unoptimized alt="" width={26} height={26} />
@@ -48,7 +61,16 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <Column title="Notifile" links={NAV.map((n) => ({ href: n.href, label: n.label }))} />
+        <Column title="Notifile" links={NAV.filter((n) => n.href !== "/tools").map((n) => ({ href: n.href, label: n.label }))} />
+        <Column
+          title="Free tools"
+          links={[
+            ...FEATURED_TOOLS.map((slug) => TOOLS.find((t) => t.slug === slug))
+              .filter((t) => t !== undefined)
+              .map((t) => ({ href: `/tools/${t.slug}`, label: t.name })),
+            { href: "/tools", label: `All ${TOOLS.length} free tools` },
+          ]}
+        />
         <Column
           title="Support"
           links={[

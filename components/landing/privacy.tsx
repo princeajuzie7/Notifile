@@ -39,7 +39,7 @@ export function Privacy() {
 
   return (
     <Section id="privacy">
-      <Chapter n="12" kicker="Privacy" title="Your notifications are the most private thing on your Mac." soft="They stay on it.">
+      <Chapter n="13" kicker="Privacy" title="Your notifications are the most private thing on your Mac." soft="They stay on it.">
         <p>
           Codes, bank alerts, messages from people you love. Notifile reads them on your Mac, files them on your Mac, and keeps them in one file on your Mac. There&apos;s no
           account to make and no cloud to sync to.

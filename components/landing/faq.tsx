@@ -7,7 +7,7 @@ export function Faq() {
     <section id="faq" className="mx-auto max-w-[1200px] scroll-mt-20 px-4 pt-32 sm:px-6 sm:pt-40">
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <p className="font-mono text-[12.5px] font-semibold tracking-wider text-ember-text">15</p>
+          <p className="font-mono text-[12.5px] font-semibold tracking-wider text-ember-text">16</p>
           <h2 className="mt-5 font-display text-[42px] leading-[1.05] font-bold tracking-[-0.04em] text-ink">
             Questions,
             <br />

@@ -147,6 +147,30 @@
   color: #f4f3f7;
 }
 
+/* The sticky nav: frosted over the page. Where the browser can tie it to scroll, it fades in over the first 64px
+   (clear over the hero, glass once you scroll); anywhere else it's simply always glass. No JavaScript involved. */
+.nav-glass {
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  border-bottom-color: color-mix(in srgb, var(--line) 70%, transparent);
+}
+@supports (animation-timeline: scroll()) {
+  .nav-glass {
+    animation: nav-glass-in linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 64px;
+  }
+}
+@keyframes nav-glass-in {
+  from {
+    background: transparent;
+    border-bottom-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* A quiet dotted field a product piece sits on. */
 .dot-field {
   background-image: radial-gradient(color-mix(in srgb, var(--line-strong) 30%, transparent) 1px, transparent 1.3px);
@@ -169,6 +193,65 @@
 /* The hairline rim the app draws on every card. */
 .rim {
   box-shadow: inset 0 0 0 0.5px var(--line);
+}
+
+/* Smart categories: the highlighter sweeping across a clue, the rules scanning in, the one that fits, the story line. */
+@keyframes highlight {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+@keyframes rule-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rule-hit {
+  0% {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes path-grow {
+  from {
+    height: 0;
+  }
+}
+@keyframes rule-reach {
+  from {
+    opacity: 0.3;
+  }
+}
+@keyframes dot-land {
+  from {
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1.5px var(--line-strong);
+    transform: scale(0.6);
+  }
+}
+@keyframes story {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @keyframes breathe {
@@ -213,6 +296,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .nav-glass {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {

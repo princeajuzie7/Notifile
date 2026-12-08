@@ -23,7 +23,7 @@ export function Brand({ name, size = 18, className, onLight }: { name: string; s
   return <img src={`/brands/${name}.svg`} alt="" width={size} height={size} className={cn("shrink-0", className)} />;
 }
 
-/** Built-in marks for senders svgl doesn't carry: Apple's own apps and a couple of stores, drawn here. */
+/** Built-in marks for senders svgl doesn't carry: Apple's own apps, drawn here. */
 function BuiltIn({ name, size }: { name: string; size: number }) {
   switch (name) {
     case "messages":
@@ -52,17 +52,6 @@ function BuiltIn({ name, size }: { name: string; size: number }) {
           </text>
         </svg>
       );
-    case "amazon":
-      return (
-        <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden>
-          <rect width="64" height="64" rx="14.5" fill="#232f3e" />
-          <path d="M18 27h28v19a3 3 0 0 1-3 3H21a3 3 0 0 1-3-3V27Z" fill="#c8915a" />
-          <path d="M16 22h32v6H16z" fill="#e0a86c" />
-          <path d="M29 22h6v8l-3-1.6-3 1.6z" fill="#f4d8b4" />
-          <path d="M20 40c7 4.5 17 4.5 24 0" stroke="#ff9900" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-          <path d="M41 37.5l3.4 2.4-3.6 1.8" stroke="#ff9900" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
     case "terminal":
       return (
         <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden>
@@ -78,7 +67,7 @@ function BuiltIn({ name, size }: { name: string; size: number }) {
   }
 }
 
-const BUILT_IN = new Set(["messages", "calendar", "amazon", "terminal"]);
+const BUILT_IN = new Set(["messages", "calendar", "terminal"]);
 
 /** An app's icon as it sits beside a notification: a rounded tile with the mark inside, or a monogram when there's no mark. */
 export function AppMark({ mark, name, size = 32, className }: { mark?: string; name?: string; size?: number; className?: string }) {

@@ -1,204 +1,225 @@
 "use client";
 
-import { Check, Copy, CornerDownRight } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
-import { useMemo, useState } from "react";
-import { KIND_ORDER, KINDS } from "@/lib/categories";
+import { Fragment, useMemo, useState } from "react";
+import { KINDS, type Kind } from "@/lib/categories";
 import { file } from "@/lib/classifier";
 import { cn } from "@/lib/utils";
-import { AppMark, Chapter, MattersDot, Section } from "./primitives";
+import { AppMark, Chapter, Section } from "./primitives";
 
-const PRESETS = [
-  { app: "Messages", mark: "messages", text: "Your Chase sign-in code is 482915. Don't share it with anyone." },
-  { app: "GTBank", text: "Debit: NGN 25,000.00 at SHOPRITE LEKKI on card ending 4411" },
-  { app: "WhatsApp", mark: "whatsapp", text: "Tolu: Are we still on for Saturday at 6?" },
-  { app: "Slack", mark: "slack", text: "Ifeoma · #launch: pushed the new pricing copy" },
-  { app: "Calendar", mark: "calendar", text: "Design review starts in 10 minutes" },
-  { app: "Claude Code", mark: "claude", text: "Claude is waiting for your input" },
-  { app: "Amazon", mark: "amazon", text: "Your package is out for delivery" },
-  { app: "Gmail", mark: "gmail", text: "50% off Figma Professional this week only" },
-  { app: "Instagram", mark: "instagram", text: "kemi.designs and 12 others liked your post" },
+const SAMPLES = [
+  { label: "A sign-in code", app: "Messages", mark: "messages", text: "Your Chase sign-in code is 482915. Don't share it with anyone.", at: "21:41" },
+  { label: "A card payment", app: "Bank of America", mark: "bankofamerica", text: "Debit card purchase of $84.20 at WHOLE FOODS MARKET", at: "21:28" },
+  { label: "A friend", app: "WhatsApp", mark: "whatsapp", text: "Tolu: Are we still on for Saturday at 6?", at: "21:38" },
+  { label: "A meeting", app: "Calendar", mark: "calendar", text: "Design review starts in 10 minutes", at: "14:50" },
+  { label: "A coding agent", app: "Claude Code", mark: "claude", text: "Claude is waiting for your input", at: "21:36" },
+  { label: "A group chat", app: "Slack", mark: "slack", text: "Ifeoma in #launch: pushed the new pricing copy", at: "11:40" },
+  { label: "A parcel", app: "Amazon", mark: "amazon", text: "Your package is out for delivery", at: "09:12" },
+  { label: "A promotion", app: "Gmail", mark: "gmail", text: "50% off Figma Professional this week only", at: "08:03" },
 ];
 
-const LADDER = [
-  { id: "code", label: "A code near a code word" },
-  { id: "money", label: "An amount and a money word" },
-  { id: "delivery", label: "Parcels and couriers" },
-  { id: "time", label: "Meetings, reminders, deadlines" },
-  { id: "builds", label: "Builds, deploys, agents" },
-  { id: "promo", label: "Promotions and reactions" },
-  { id: "people", label: "A person writing to you" },
-  { id: "noisy", label: "An app that's mostly noise" },
+// The rules in the order Classifier.swift runs them, as the trace prints them.
+const ROW = 30; // height of a rule line
+const STEP = 0.07; // seconds per rule as the path runs down
+
+const RULES: { label: string; to: Kind }[] = [
+  { label: "CODE NEAR “CODE” OR “PIN”", to: "codes" },
+  { label: "AMOUNT + “PAID” OR “DEBIT”", to: "money" },
+  { label: "PARCEL OR COURIER", to: "deliveries" },
+  { label: "MEETING OR DEADLINE", to: "urgent" },
+  { label: "BUILD, DEPLOY OR AGENT", to: "builds" },
+  { label: "SALE, LIKE OR REACTION", to: "noise" },
+  { label: "MESSAGING OR MAIL APP", to: "people" },
+  { label: "MOSTLY-NOISE APP", to: "noise" },
+  { label: "NOTHING FIT", to: "other" },
 ];
 
-/** The filing desk: pick a notification or write one, and watch the same rules the app runs decide where it goes. */
+/** Smart categories: the explanation beside one notification and the path it takes down the rules. */
 export function Filing() {
-  const [app, setApp] = useState(PRESETS[0].app);
-  const [text, setText] = useState(PRESETS[0].text);
-  const [copied, setCopied] = useState(false);
-  const r = useMemo(() => file(app, text), [app, text]);
-  const K = KINDS[r.kind];
-  const Ico = K.icon;
-  const mark = PRESETS.find((p) => p.app === app)?.mark;
-  const stopped = r.steps.length - 1;
+  const [pick, setPick] = useState(0);
+  const [own, setOwn] = useState("");
+  const writing = pick === SAMPLES.length;
+  const s = writing ? { app: "Notes", mark: undefined, text: own || "Type below to file your own", at: "NOW" } : SAMPLES[pick];
+
+  const r = useMemo(() => file(s.app, writing && !own ? "" : s.text), [s.app, s.text, writing, own]);
+  const first = r.steps.findIndex((x) => x.hit);
+  const hit = first === -1 ? RULES.length - 1 : first;
+  const empty = writing && !own.trim();
 
   return (
     <Section id="filing">
-      <Chapter n="03" kicker="Smart categories" title="Filed the moment it lands." soft="Codes, Money, People and five more.">
-        <p>
-          Each notification goes through the same short list of rules, in order. A bank&apos;s sign-in code is a Code before it&apos;s Money. A group chat is People, but
-          it can wait. Try one below, or write your own.
-        </p>
-      </Chapter>
+      <div className="grid items-start gap-14 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-20 [&>*]:min-w-0">
+        <div className="lg:sticky lg:top-28">
+          <Chapter n="03" kicker="Smart categories" title="Watch a notification find its place." soft="Nine plain rules.">
+            <p>
+              Notifile reads each notification for plain clues, a code beside the word &ldquo;code&rdquo;, an amount beside &ldquo;debit&rdquo;, a message from a chat app,
+              and checks nine rules from the top. The first one that fits decides where it goes. On your Mac, instantly, with no AI and no internet.
+            </p>
+          </Chapter>
 
-      <div className="mt-14 grid gap-4 lg:grid-cols-[1.05fr_1fr]">
-        {/* the input */}
-        <div className="rounded-[28px] border border-line bg-raised p-4 sm:p-6">
-          <p className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ink-muted uppercase">Pick one</p>
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {PRESETS.map((p) => (
+          <div className="mt-10 grid gap-1 sm:grid-cols-2">
+            {SAMPLES.map((x, i) => (
               <button
-                key={p.app}
-                onClick={() => {
-                  setApp(p.app);
-                  setText(p.text);
-                }}
-                className={cn(
-                  "inline-flex h-8 items-center gap-1.5 rounded-full pr-3 pl-1 text-[13px] transition-colors",
-                  app === p.app && text === p.text ? "bg-ink text-surface" : "bg-well text-ink hover:bg-line",
-                )}
+                key={x.label}
+                onClick={() => setPick(i)}
+                className={cn("group flex items-center gap-3 rounded-[12px] px-3 py-2.5 text-left transition-colors", pick === i && "bg-raised")}
               >
-                <AppMark mark={p.mark} name={p.app} size={22} className="!rounded-full" />
-                {p.app}
+                <span className={cn("w-5 font-mono text-[11px] tabular", pick === i ? "text-ember-text" : "text-ink-faint")}>{String(i + 1).padStart(2, "0")}</span>
+                <AppMark mark={x.mark} name={x.app} size={22} className="!rounded-[6px]" />
+                <span className={cn("text-[14.5px] transition-colors", pick === i ? "font-semibold text-ink" : "text-ink-muted group-hover:text-ink")}>{x.label}</span>
               </button>
             ))}
           </div>
 
-          <p className="mt-7 font-mono text-[11px] font-semibold tracking-[0.14em] text-ink-muted uppercase">Or write your own</p>
-          <div className="mt-3 overflow-hidden rounded-[18px] bg-surface rim focus-within:ring-2 focus-within:ring-ember/50">
-            <div className="flex items-center gap-2.5 border-b border-line px-4 py-2.5">
-              <AppMark mark={mark} name={app} size={24} />
-              <input
-                value={app}
-                onChange={(e) => setApp(e.target.value)}
-                aria-label="App name"
-                className="min-w-0 flex-1 bg-transparent text-[14px] font-semibold text-ink outline-none placeholder:text-ink-faint"
-                placeholder="App"
-              />
-              <span className="text-[11.5px] text-ink-faint">now</span>
-            </div>
-            <textarea
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              rows={3}
-              aria-label="Notification text"
-              className="block w-full resize-none bg-transparent px-4 py-3 text-[15px] leading-relaxed text-ink outline-none placeholder:text-ink-faint"
-              placeholder="Type a notification…"
+          <label className={cn("mt-1 flex items-center gap-3 rounded-[12px] px-3 py-2.5 transition-colors", writing && "bg-raised")}>
+            <span className={cn("w-5 font-mono text-[11px] tabular", writing ? "text-ember-text" : "text-ink-faint")}>09</span>
+            <input
+              value={own}
+              onFocus={() => setPick(SAMPLES.length)}
+              onChange={(e) => {
+                setPick(SAMPLES.length);
+                setOwn(e.target.value);
+              }}
+              placeholder="Or type your own, like “Your code is 739201”"
+              className="min-w-0 flex-1 bg-transparent text-[14.5px] text-ink outline-none placeholder:text-ink-muted"
             />
-          </div>
+          </label>
 
-          {/* the result, as the inbox shows it */}
-          <div className="mt-5 flex gap-3 rounded-[18px] bg-surface p-4 shadow-[var(--shadow-card)] rim">
-            <span className="w-[3px] shrink-0 self-stretch rounded-full transition-colors" style={{ background: K.color }} />
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-glass px-2.5 text-[13px] font-semibold text-ink rim">
-                  <Ico className="size-3.5" style={{ color: K.color }} />
-                  {K.title}
-                </span>
-                {r.matters ? (
-                  <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-ember-soft px-2.5 text-[12.5px] font-semibold text-ember-text">
-                    <MattersDot className="size-1.5" /> Matters
-                  </span>
-                ) : (
-                  <span className="inline-flex h-7 items-center rounded-full bg-well px-2.5 text-[12.5px] text-ink-muted">Can wait</span>
-                )}
-              </div>
-              <p className="mt-2.5 text-[14px] text-ink-muted">{r.reason}</p>
-              {r.code && (
-                <button
-                  onClick={() => {
-                    navigator.clipboard?.writeText(r.code!.replace(" ", ""));
-                    setCopied(true);
-                    setTimeout(() => setCopied(false), 1400);
-                  }}
-                  className="mt-3 inline-flex h-11 items-center gap-3 rounded-[10px] bg-well px-4 font-mono text-[20px] font-semibold tracking-[2px] text-ink tabular"
-                >
-                  {r.code}
-                  {copied ? <Check className="size-4 text-ember-text" /> : <Copy className="size-4 text-ink-muted" />}
-                </button>
-              )}
-            </div>
-          </div>
+          <p className="mt-8 max-w-[460px] text-[14px] leading-relaxed text-ink-muted">
+            Your own rules come first: right-click any notification and choose <span className="text-ink">Always file this app as…</span>, and it beats all nine.
+          </p>
         </div>
 
-        {/* the rules, in order */}
-        <div className="rounded-[28px] border border-line bg-raised p-4 sm:p-6">
-          <div className="flex items-baseline justify-between">
-            <p className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ink-muted uppercase">The rules, in order</p>
-            <p className="text-[12px] text-ink-faint">first match wins</p>
+        {/* the notification, and the path it took */}
+        <div className="mx-auto w-full max-w-[440px] lg:pt-6">
+          <Trace key={`${pick}-${empty}`} s={s} r={r} hit={hit} empty={empty} />
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+function Trace({
+  s,
+  r,
+  hit,
+  empty,
+}: {
+  s: { app: string; mark?: string; text: string; at: string };
+  r: ReturnType<typeof file>;
+  hit: number;
+  empty: boolean;
+}) {
+  const K = KINDS[r.kind];
+  const KIcon = K.icon;
+  const lineEnd = hit * ROW + ROW / 2; // where the path stops: the rule that fit
+  const settle = hit * STEP + 0.2;
+
+  return (
+    <div className="w-full">
+      {/* the notification, as macOS shows it */}
+      <div className="frost relative z-10 flex gap-3.5 rounded-[18px] p-4">
+        <AppMark mark={s.mark} name={s.app} size={40} />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="text-[14.5px] font-semibold text-ink">{s.app}</p>
+            <span className="text-[11.5px] text-ink-faint">now</span>
           </div>
-          <div className="mt-4 rounded-[14px] bg-surface px-4 py-3 text-[13px] text-ink-muted rim">
-            <span className="font-medium text-ink">Your rules first.</span> &ldquo;Always file WhatsApp as People&rdquo; beats everything below.
-          </div>
-          <ol className="relative mt-3 space-y-1">
-            {LADDER.map((s, i) => {
-              const checked = i <= stopped && r.steps[i]?.id === s.id;
-              const hit = checked && r.steps[i].hit;
-              const passed = checked && !hit;
-              return (
-                <li
-                  key={s.id}
-                  className={cn("flex h-11 items-center gap-3 rounded-[12px] px-3.5 text-[14px] transition-all duration-300", hit ? "bg-surface text-ink shadow-[var(--shadow-card)] rim" : passed ? "text-ink-muted" : "text-ink-faint")}
-                >
-                  <span
-                    className={cn(
-                      "flex size-5 items-center justify-center rounded-full font-mono text-[10px] transition-colors",
-                      hit ? "text-on-ember" : passed ? "bg-well text-ink-muted" : "text-ink-faint rim",
-                    )}
-                    style={hit ? { background: K.color } : undefined}
-                  >
-                    {hit ? <Check className="size-3" strokeWidth={3} /> : i + 1}
-                  </span>
-                  <span className={cn("flex-1", passed && "line-through decoration-line-strong/50")}>{s.label}</span>
-                  <AnimatePresence>
-                    {hit && (
-                      <motion.span initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="flex items-center gap-1 text-[12.5px] font-medium" style={{ color: K.color }}>
-                        <CornerDownRight className="size-3.5" />
-                        {K.title}
-                      </motion.span>
-                    )}
-                  </AnimatePresence>
-                </li>
-              );
-            })}
-            <li className={cn("flex h-11 items-center gap-3 rounded-[12px] px-3.5 text-[14px]", r.kind === "other" ? "bg-surface text-ink rim" : "text-ink-faint")}>
-              <span className="flex size-5 items-center justify-center rounded-full font-mono text-[10px] rim">∗</span>
-              <span className="flex-1">Nothing matched: Everything else</span>
-            </li>
-          </ol>
+          <p className="mt-0.5 line-clamp-2 min-h-[2lh] text-[14.5px] leading-snug text-ink-muted">
+            {empty ? s.text : <Marked text={s.text} clues={r.clues} color={K.color} />}
+          </p>
         </div>
       </div>
 
-      {/* every category */}
-      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {KIND_ORDER.map((k) => {
-          const C = KINDS[k];
-          const I = C.icon;
+      {/* the rules it ran through, straight on the page */}
+      <div className="relative mt-2 pl-[30px]">
+        <span className="absolute top-0 left-[19px] w-px bg-line" style={{ height: RULES.length * ROW }} />
+        {!empty && (
+          <span
+            className="absolute top-0 left-[19px] w-[2px] -translate-x-[0.5px] rounded-full"
+            style={{ background: K.color, height: lineEnd, animation: `path-grow ${settle}s linear backwards` }}
+          />
+        )}
+        <p className="flex h-[30px] items-end pb-1.5 font-mono text-[10px] font-semibold tracking-[0.16em] text-ink-faint">
+          <span className="flex-1">{r.appClue && !empty ? `CHECKED · THE APP IS ${s.app.toUpperCase()}` : "CHECKED, TOP TO BOTTOM"}</span>
+          <span>FITS?</span>
+        </p>
+        {RULES.map((x, i) => {
+          const state = empty ? "idle" : i < hit ? "no" : i === hit ? "yes" : "skip";
           return (
-            <div key={k} className={cn("group rounded-[20px] border bg-raised p-4 transition-colors", r.kind === k ? "border-line-strong/60" : "border-line")}>
-              <div className="flex items-center justify-between">
-                <span className="flex size-9 items-center justify-center rounded-[10px]" style={{ background: `color-mix(in srgb, ${C.color} 14%, transparent)` }}>
-                  <I className="size-[18px]" style={{ color: C.color }} />
-                </span>
-                {C.matters && <span className="font-mono text-[10px] font-semibold tracking-[0.12em] text-ember-text uppercase">Matters</span>}
-              </div>
-              <p className="mt-3 text-[15px] font-semibold text-ink">{C.title}</p>
-              <p className="mt-0.5 text-[13px] leading-snug text-ink-muted">{C.blurb}</p>
+            <div
+              key={i}
+              className={cn("relative flex items-center gap-2 font-mono text-[11.5px] text-ink", state === "yes" ? "opacity-100" : state === "no" ? "opacity-60" : "opacity-30")}
+              style={{ height: ROW, animation: state === "yes" || state === "no" ? `rule-reach 0.15s ease-out ${i * STEP}s backwards` : undefined }}
+            >
+              <span
+                className="absolute -left-[14.5px] size-[7px] rounded-full"
+                style={{
+                  background: state === "yes" ? K.color : "var(--surface)",
+                  boxShadow: state === "yes" ? `0 0 0 4px color-mix(in srgb, ${K.color} 20%, transparent)` : "inset 0 0 0 1.5px var(--line-strong)",
+                  animation: state === "yes" ? `dot-land 0.3s ease-out ${i * STEP}s backwards` : undefined,
+                }}
+              />
+              <span className="w-5 text-ink-faint tabular">{String(i + 1).padStart(2, "0")}</span>
+              <span className={cn("shrink-0", state === "yes" && "font-bold")}>{x.label}</span>
+              <span className="flex-1 translate-y-[3px] border-b border-dotted border-line-strong/50" />
+              <span className={cn("w-8 text-right", state === "yes" && "font-bold")} style={state === "yes" ? { color: K.color } : undefined}>
+                {state === "no" ? "NO" : state === "yes" ? "YES" : "—"}
+              </span>
             </div>
           );
         })}
       </div>
-    </Section>
+
+      {/* where it went */}
+      <div className="mt-7 border-t border-line pt-6" style={{ animation: empty ? undefined : `rule-in 0.3s ease-out ${settle}s backwards` }}>
+        {empty ? (
+          <p className="text-[15px] text-ink-muted">Type a notification and watch where it goes.</p>
+        ) : (
+          <>
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="text-[15px] text-ink-muted">Filed in</span>
+              <span className="inline-flex items-center gap-2.5">
+                <KIcon className="size-7" style={{ color: K.color }} />
+                <span className="font-display text-[34px] leading-none font-bold tracking-[-0.03em] text-ink">{K.title}</span>
+              </span>
+              {r.matters ? (
+                <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ember-text">
+                  <span className="size-2 rounded-full bg-ember shadow-[0_0_10px_var(--ember)]" /> Matters
+                </span>
+              ) : (
+                <span className="text-[13px] text-ink-faint">Can wait</span>
+              )}
+            </p>
+            <p className="mt-2.5 text-[14.5px] text-ink-muted">{r.reason}</p>
+            {r.code && (
+              <p className="mt-4 inline-flex items-center gap-3 rounded-[10px] bg-well px-3.5 py-2 font-mono text-[20px] font-semibold tracking-[2px] text-ink tabular">
+                {r.code}
+                <span className="font-sans text-[11.5px] font-normal tracking-normal text-ink-faint">ready to copy</span>
+              </p>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** The notification's words, with the ones that decided it underlined in the colour of where it went. */
+function Marked({ text, clues, color }: { text: string; clues: string[]; color: string }) {
+  const words = clues.filter(Boolean).sort((a, b) => b.length - a.length);
+  if (!words.length) return <>{text}</>;
+  const re = new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
+  return (
+    <>
+      {text.split(re).map((t, i) =>
+        words.some((w) => w.toLowerCase() === t.toLowerCase()) ? (
+          <span key={i} className="font-semibold underline decoration-[2.5px] underline-offset-[5px]" style={{ textDecorationColor: color }}>
+            {t}
+          </span>
+        ) : (
+          <Fragment key={i}>{t}</Fragment>
+        ),
+      )}
+    </>
   );
 }

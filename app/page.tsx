@@ -11,6 +11,7 @@ import { How } from "@/components/landing/how";
 import { Marquee } from "@/components/landing/marquee";
 import { MenuBarSection } from "@/components/landing/menubar";
 import { FamilyBar, Nav } from "@/components/landing/nav";
+import { Peek } from "@/components/landing/peek";
 import { Pricing } from "@/components/landing/pricing";
 import { Privacy } from "@/components/landing/privacy";
 import { Recap } from "@/components/landing/recap";
@@ -65,6 +66,7 @@ export default function Page() {
         <Ask />
         <Attention />
         <Recap />
+        <Peek />
         <Unsent />
         <MenuBarSection />
         <Privacy />
