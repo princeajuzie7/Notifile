@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/*
+ * Notifile palette — mirrors Notifile/Design/project/tokens.json and Design/Theme.swift.
+ * Graphite and glass everywhere, ember once. Dark is the primary theme.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), system-ui, sans-serif;
+  --font-display: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, var(--font-inter), system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", var(--font-geist-mono), Menlo, monospace;
+
+  --color-background: var(--surface);
+  --color-foreground: var(--ink);
+  --color-surface: var(--surface);
+  --color-raised: var(--surface-raised);
+  --color-well: var(--surface-well);
+  --color-glass: var(--glass);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-graphite: var(--graphite);
+  --color-frost: #fdf5ef;
+  --color-ember: var(--ember);
+  --color-ember-text: var(--ember-text);
+  --color-ember-soft: var(--ember-soft);
+  --color-ember-glow: #ffc647;
+  --color-on-ember: #12131c;
+
+  --color-cat-codes: var(--cat-codes);
+  --color-cat-money: var(--cat-money);
+  --color-cat-people: var(--cat-people);
+  --color-cat-deliveries: var(--cat-deliveries);
+  --color-cat-builds: var(--cat-builds);
+  --color-cat-urgent: var(--cat-urgent);
+  --color-cat-noise: var(--cat-noise);
+  --color-cat-other: var(--cat-other);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-card: 14px;
+  --radius-lg: 22px;
+}
+
+:root {
+  --surface: #ffffff;
+  --surface-raised: #f6f6f9;
+  --surface-well: #ececf1;
+  --glass: #12131c0a;
+  --line: #e3e3ea;
+  --line-strong: #8c8d9c;
+  --ink: #12131c;
+  --ink-muted: #5f6070;
+  --ink-faint: #8c8d9c;
+  --graphite: #12131c;
+  --ember: #e8650a;
+  --ember-text: #b44d05;
+  --ember-soft: #fff1e4;
+  --shadow-card: 0 1px 2px #12131c14, 0 8px 24px #12131c0f;
+  --shadow-glow: 0 0 20px #e8650a40;
+
+  --cat-codes: #a36f00;
+  --cat-money: #1e8e5a;
+  --cat-people: #2f6feb;
+  --cat-deliveries: #9a6230;
+  --cat-builds: #7a4ddb;
+  --cat-urgent: #d93a2b;
+  --cat-noise: #8c8d9c;
+  --cat-other: #a8a9b6;
+}
+
+.dark {
+  color-scheme: dark;
+  --surface: #0e0f15;
+  --surface-raised: #171821;
+  --surface-well: #21232e;
+  --glass: #ffffff0f;
+  --line: #2c2e3a;
+  --line-strong: #6c6e80;
+  --ink: #f4f3f7;
+  --ink-muted: #a5a6b5;
+  --ink-faint: #6c6e80;
+  --graphite: #232633;
+  --ember: #fc841b;
+  --ember-text: #ffa057;
+  --ember-soft: #3a1e0a;
+  --shadow-card: 0 1px 0 #ffffff0a inset, 0 8px 24px #00000066;
+  --shadow-glow: 0 0 24px #fc841b59;
+
+  --cat-codes: #ffc647;
+  --cat-money: #4cd08a;
+  --cat-people: #6ea0ff;
+  --cat-deliveries: #d9a066;
+  --cat-builds: #a98bff;
+  --cat-urgent: #ff6b5c;
+  --cat-noise: #6c6e80;
+  --cat-other: #4a4c5a;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: var(--surface);
+    color: var(--ink);
+  }
+  ::selection {
+    background: var(--ember);
+    color: #12131c;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ember);
+    outline-offset: 2px;
+  }
+}
+
+/* Counts are always numerals, and they line up. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Frosted glass, the way macOS draws banners and menus. */
+.frost {
+  background: color-mix(in srgb, var(--surface-raised) 72%, transparent);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--ink) 14%, transparent), var(--shadow-card);
+}
+
+/* Banners over the wallpaper are always dark glass, whatever the page theme. */
+.banner-glass {
+  background: rgb(30 31 40 / 0.62);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.16), 0 12px 30px -8px rgb(0 0 0 / 0.55);
+  color: #f4f3f7;
+}
+
+/* A quiet dotted field a product piece sits on. */
+.dot-field {
+  background-image: radial-gradient(color-mix(in srgb, var(--line-strong) 30%, transparent) 1px, transparent 1.3px);
+  background-size: 18px 18px;
+}
+
+/* Film grain over large graphite areas, so gradients never band. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* Ember text that glows a little, used once per section at most. */
+.ember-gradient {
+  background: linear-gradient(100deg, #ffc647 0%, #fc841b 45%, #e8650a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The hairline rim the app draws on every card. */
+.rim {
+  box-shadow: inset 0 0 0 0.5px var(--line);
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes shine {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2%, 1.5%, 0) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
